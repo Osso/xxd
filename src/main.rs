@@ -27,11 +27,11 @@ fn main() {
         None => binary_to_hex(io::stdin()),
     };
 
-    if let Err(e) = result {
-        if e.kind() != io::ErrorKind::BrokenPipe {
-            eprintln!("xxd: {}", e);
-            std::process::exit(1);
-        }
+    if let Err(e) = result
+        && e.kind() != io::ErrorKind::BrokenPipe
+    {
+        eprintln!("xxd: {}", e);
+        std::process::exit(1);
     }
 }
 
@@ -92,7 +92,7 @@ fn binary_to_hex_writer<R: Read, W: Write>(mut input: R, out: &mut W) -> io::Res
         write!(out, " ")?;
         for i in 0..n {
             let b = buffer[i];
-            if b >= 0x20 && b <= 0x7e {
+            if (0x20..=0x7e).contains(&b) {
                 write!(out, "{}", b as char)?;
             } else {
                 write!(out, ".")?;
