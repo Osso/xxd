@@ -77,9 +77,9 @@ fn binary_to_hex_writer<R: Read, W: Write>(mut input: R, out: &mut W) -> io::Res
         write!(out, "{:08x}: ", offset)?;
 
         // Hex pairs
-        for i in 0..16 {
+        for (i, byte) in buffer.iter().enumerate() {
             if i < n {
-                write!(out, "{:02x}", buffer[i])?;
+                write!(out, "{byte:02x}")?;
             } else {
                 write!(out, "  ")?;
             }
@@ -90,8 +90,7 @@ fn binary_to_hex_writer<R: Read, W: Write>(mut input: R, out: &mut W) -> io::Res
 
         // ASCII
         write!(out, " ")?;
-        for i in 0..n {
-            let b = buffer[i];
+        for &b in &buffer[..n] {
             if (0x20..=0x7e).contains(&b) {
                 write!(out, "{}", b as char)?;
             } else {
